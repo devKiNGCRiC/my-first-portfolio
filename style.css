@@ -222,12 +222,15 @@ section { padding-block: clamp(4rem, 10vw, 7rem); }
   stroke-width: 2.5;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: draw-trail 2.4s .3s ease-out forwards;
 }
 
-@keyframes draw-trail { to { stroke-dashoffset: 0; } }
+/* The trail reveals itself left to right, once, on load */
+.profile svg { animation: draw-trail 2.4s .3s ease-out both; }
+
+@keyframes draw-trail {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
 
 .dot {
   position: absolute;
@@ -521,5 +524,4 @@ blockquote {
     animation: none !important;
     transition: none !important;
   }
-  .ridge-line { stroke-dashoffset: 0; }
 }
